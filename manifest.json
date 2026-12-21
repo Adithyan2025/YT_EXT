@@ -4,7 +4,8 @@
   "version": "1.0.0",
   "description": "Save timestamped notes for YouTube lectures locally in your browser.",
   "permissions": [
-    "storage"
+    "storage",
+    "clipboardWrite"
   ],
   "host_permissions": [
     "https://www.youtube.com/*"

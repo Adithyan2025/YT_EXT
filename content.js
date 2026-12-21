@@ -73,6 +73,41 @@
     video.play().catch(() => {});
   }
 
+  function showShareStatus(message) {
+    const status = panel?.querySelector("#yln-share-status");
+    if (status) status.textContent = message;
+  }
+
+  async function shareNote(note) {
+    const timestamp = Math.floor(note.timestamp);
+    const videoUrl = new URL("https://www.youtube.com/watch");
+    videoUrl.searchParams.set("v", currentVideoId);
+    videoUrl.searchParams.set("t", `${timestamp}s`);
+
+    const title = note.videoTitle || getVideoTitle();
+    const shareData = {
+      title: `Lecture note: ${title}`,
+      text: `${title}\n${formatTimestamp(timestamp)} — ${note.text}\n${videoUrl.href}`
+    };
+
+    if (typeof navigator.share === "function") {
+      try {
+        await navigator.share(shareData);
+        return;
+      } catch (error) {
+        if (error.name === "AbortError") return;
+      }
+    }
+
+    try {
+      await navigator.clipboard.writeText(shareData.text);
+      showShareStatus("Note and timestamp link copied to clipboard.");
+    } catch (error) {
+      console.error("Could not share or copy the note.", error);
+      showShareStatus("Could not share or copy. Check clipboard access and try again.");
+    }
+  }
+
   function renderNotes() {
     if (!panel) return;
 
@@ -94,6 +129,9 @@
             ${escapeHtml(formatTimestamp(note.timestamp))}
           </button>
           <p class="yln-text">${escapeHtml(note.text)}</p>
+          <button class="yln-share" type="button" data-action="share" title="Share note" aria-label="Share note">
+            Share
+          </button>
           <button class="yln-delete" type="button" data-action="delete" title="Delete note" aria-label="Delete note">
             &times;
           </button>
@@ -122,6 +160,7 @@
         <button id="yln-save-note" type="button">Save at <span id="yln-current-time">0:00</span></button>
       </div>
       <div id="yln-note-list"></div>
+      <p id="yln-share-status" class="yln-status" role="status" aria-live="polite"></p>
     `;
 
     host.prepend(panel);
@@ -176,6 +215,8 @@
 
       if (button.dataset.action === "seek") {
         seekTo(note.timestamp);
+      } else if (button.dataset.action === "share") {
+        await shareNote(note);
       } else if (button.dataset.action === "delete") {
         notes = notes.filter((item) => item.id !== note.id);
         await saveNotes();
