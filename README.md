@@ -14,15 +14,21 @@ A Chrome/Chromium extension for taking timestamped notes while watching YouTube 
 
 The extension does not download videos, scrape transcripts, bypass access controls, or upload note data.
 
-## Install on GitHub
+## Download the project as a ZIP
 
-1. Download this repository as a ZIP or clone it.
-2. Extract the ZIP if downloaded.
-3. Open `chrome://extensions` in Chrome or a compatible Chromium browser.
-4. Enable **Developer mode**.
-5. Click **Load unpacked**.
-6. Select this project folder (the folder containing `manifest.json`).
-7. Open or reload a YouTube video at `youtube.com/watch`.
+1. Open this repository's page on GitHub.
+2. Click the green **Code** button above the file list.
+3. Choose **Download ZIP**.
+4. When the download finishes, open the ZIP file and extract it. On Windows, right-click the ZIP and choose **Extract All**. On macOS, double-click it. On Linux, use your archive manager's **Extract** option.
+5. Remember where the extracted folder is. Open that folder and locate the `manifest.json` file inside it.
+
+## Install in Chrome
+
+1. Open `chrome://extensions` in Chrome or a compatible Chromium browser.
+2. Enable **Developer mode**.
+3. Click **Load unpacked**.
+4. Select the extracted project folder that directly contains `manifest.json` (not the ZIP file and not a parent folder).
+5. Open or reload a YouTube video at `youtube.com/watch`.
 
 Updates must be installed manually because the extension is not published in the Chrome Web Store.
 
