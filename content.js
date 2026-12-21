@@ -22,6 +22,15 @@
     return document.querySelector("video");
   }
 
+  function getPanelHost() {
+    return (
+      document.querySelector("#secondary-inner") ||
+      document.querySelector("#secondary") ||
+      document.querySelector("#primary") ||
+      document.querySelector("#columns")
+    );
+  }
+
   function formatTimestamp(seconds) {
     const total = Math.max(0, Math.floor(seconds || 0));
     const hours = Math.floor(total / 3600);
@@ -42,8 +51,11 @@
   }
 
   async function loadNotes() {
-    const key = `${storageKeyPrefix}${currentVideoId}`;
+    const videoId = currentVideoId;
+    const key = `${storageKeyPrefix}${videoId}`;
     const result = await chrome.storage.local.get([key]);
+    if (videoId !== currentVideoId) return;
+
     notes = Array.isArray(result[key]) ? result[key] : [];
     renderNotes();
   }
@@ -91,7 +103,11 @@
   }
 
   function createPanel() {
-    if (panel) return;
+    if (panel?.isConnected) return;
+    if (panel) removePanel();
+
+    const host = getPanelHost();
+    if (!host) return;
 
     panel = document.createElement("section");
     panel.id = PANEL_ID;
@@ -108,10 +124,6 @@
       <div id="yln-note-list"></div>
     `;
 
-    const host =
-      document.querySelector("#secondary") ||
-      document.querySelector("#columns") ||
-      document.body;
     host.prepend(panel);
 
     const textarea = panel.querySelector("#yln-note-text");
@@ -191,12 +203,13 @@
     }
 
     if (nextVideoId !== currentVideoId) {
+      removePanel();
       currentVideoId = nextVideoId;
       createPanel();
-      await loadNotes();
-    } else if (!panel) {
+      if (panel) await loadNotes();
+    } else if (!panel?.isConnected) {
       createPanel();
-      await loadNotes();
+      if (panel) await loadNotes();
     }
   }
 
@@ -210,7 +223,7 @@
         syncVideo();
       }
 
-      if (window.location.pathname === "/watch" && !panel) {
+      if (window.location.pathname === "/watch" && !panel?.isConnected) {
         syncVideo();
       }
     });

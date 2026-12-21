@@ -32,6 +32,14 @@ The extension does not download videos, scrape transcripts, bypass access contro
 
 Updates must be installed manually because the extension is not published in the Chrome Web Store.
 
+### If the notes panel does not appear
+
+1. Make sure you are on a YouTube video page in the desktop browser.
+2. Open `chrome://extensions` and confirm **YouTube Lecture Notes** is enabled.
+3. Click the extension's **Reload** button on that page.
+4. Return to YouTube and refresh the video page.
+5. If you used **Load unpacked**, confirm you selected the extracted project folder that contains `manifest.json`.
+
 ## Development
 
 - `manifest.json` - extension metadata and permissions

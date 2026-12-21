@@ -1,5 +1,8 @@
 .yln-panel {
   box-sizing: border-box;
+  display: block;
+  position: relative;
+  z-index: 1;
   width: 100%;
   margin: 0 0 16px;
   padding: 16px;
