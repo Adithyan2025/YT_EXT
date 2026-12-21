@@ -1,0 +1,174 @@
+.yln-panel {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0 0 16px;
+  padding: 16px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 12px;
+  background: #fff;
+  color: #0f0f0f;
+  font-family: "YouTube Noto", Roboto, Arial, sans-serif;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+html[dark] .yln-panel {
+  border-color: rgba(255, 255, 255, 0.12);
+  background: #212121;
+  color: #f1f1f1;
+}
+
+.yln-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.yln-header h2 {
+  margin: 0;
+  font-size: 16px;
+  line-height: 20px;
+}
+
+#yln-note-count {
+  color: #606060;
+  font-size: 12px;
+}
+
+html[dark] #yln-note-count {
+  color: #aaa;
+}
+
+.yln-input-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+#yln-note-text {
+  box-sizing: border-box;
+  width: 100%;
+  resize: vertical;
+  min-height: 72px;
+  padding: 8px;
+  border: 1px solid #c9c9c9;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+}
+
+#yln-note-text:focus {
+  border-color: #065fd4;
+  outline: 2px solid rgba(6, 95, 212, 0.15);
+}
+
+#yln-save-note {
+  align-self: start;
+  min-width: 96px;
+  min-height: 36px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 18px;
+  background: #065fd4;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+#yln-save-note:hover {
+  background: #0556bf;
+}
+
+#yln-note-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 360px;
+  overflow-y: auto;
+}
+
+.yln-empty {
+  margin: 4px 0;
+  color: #606060;
+  font-size: 13px;
+}
+
+html[dark] .yln-empty {
+  color: #aaa;
+}
+
+.yln-note {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: start;
+  gap: 8px;
+  padding: 8px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.04);
+}
+
+html[dark] .yln-note {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.yln-time {
+  padding: 2px 6px;
+  border: 0;
+  border-radius: 4px;
+  background: #065fd4;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.yln-text {
+  margin: 2px 0 0;
+  font-size: 14px;
+  line-height: 20px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.yln-delete {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #606060;
+  cursor: pointer;
+  font-size: 20px;
+  line-height: 20px;
+}
+
+.yln-delete:hover {
+  background: rgba(0, 0, 0, 0.08);
+  color: #cc0000;
+}
+
+html[dark] .yln-delete {
+  color: #aaa;
+}
+
+html[dark] .yln-delete:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ff8888;
+}
+
+@media (max-width: 1000px) {
+  .yln-input-row {
+    grid-template-columns: 1fr;
+  }
+
+  #yln-save-note {
+    justify-self: end;
+  }
+}

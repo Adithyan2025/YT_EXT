@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube Lecture Notes",
+  "version": "1.0.0",
+  "description": "Save timestamped notes for YouTube lectures locally in your browser.",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://www.youtube.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/watch*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "css": [
+        "styles.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
