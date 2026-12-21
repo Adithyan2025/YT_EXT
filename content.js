@@ -78,21 +78,17 @@
     if (status) status.textContent = message;
   }
 
-  async function shareNote(note) {
-    const timestamp = Math.floor(note.timestamp);
+  function getTimestampedVideoUrl(timestamp) {
     const videoUrl = new URL("https://www.youtube.com/watch");
     videoUrl.searchParams.set("v", currentVideoId);
-    videoUrl.searchParams.set("t", `${timestamp}s`);
+    videoUrl.searchParams.set("t", `${Math.floor(timestamp)}s`);
+    return videoUrl.href;
+  }
 
-    const title = note.videoTitle || getVideoTitle();
-    const shareData = {
-      title: `Lecture note: ${title}`,
-      text: `${title}\n${formatTimestamp(timestamp)} — ${note.text}\n${videoUrl.href}`
-    };
-
+  async function shareContent(title, text, copiedMessage) {
     if (typeof navigator.share === "function") {
       try {
-        await navigator.share(shareData);
+        await navigator.share({ title, text });
         return;
       } catch (error) {
         if (error.name === "AbortError") return;
@@ -100,12 +96,39 @@
     }
 
     try {
-      await navigator.clipboard.writeText(shareData.text);
-      showShareStatus("Note and timestamp link copied to clipboard.");
+      await navigator.clipboard.writeText(text);
+      showShareStatus(copiedMessage);
     } catch (error) {
-      console.error("Could not share or copy the note.", error);
+      console.error("Could not share or copy the notes.", error);
       showShareStatus("Could not share or copy. Check clipboard access and try again.");
     }
+  }
+
+  async function shareNote(note) {
+    const timestamp = Math.floor(note.timestamp);
+    const title = note.videoTitle || getVideoTitle();
+    const text = `${title}\n${formatTimestamp(timestamp)} — ${note.text}\n${getTimestampedVideoUrl(timestamp)}`;
+    await shareContent(`Lecture note: ${title}`, text, "Note and timestamp link copied to clipboard.");
+  }
+
+  async function shareAllNotes() {
+    if (notes.length === 0) return;
+
+    const title = getVideoTitle();
+    const allNotes = notes
+      .slice()
+      .sort((a, b) => a.timestamp - b.timestamp)
+      .map((note) => {
+        const timestamp = Math.floor(note.timestamp);
+        return `${formatTimestamp(timestamp)} — ${note.text}\n${getTimestampedVideoUrl(timestamp)}`;
+      })
+      .join("\n\n");
+
+    await shareContent(
+      `Lecture notes: ${title}`,
+      `${title}\n\n${allNotes}`,
+      "All notes and timestamp links copied to clipboard."
+    );
   }
 
   function renderNotes() {
@@ -113,7 +136,9 @@
 
     const list = panel.querySelector("#yln-note-list");
     const count = panel.querySelector("#yln-note-count");
+    const shareAllButton = panel.querySelector("#yln-share-all");
     count.textContent = `${notes.length} ${notes.length === 1 ? "note" : "notes"}`;
+    shareAllButton.disabled = notes.length === 0;
 
     if (notes.length === 0) {
       list.innerHTML = '<p class="yln-empty">No notes for this video yet.</p>';
@@ -153,7 +178,10 @@
     panel.innerHTML = `
       <div class="yln-header">
         <h2>Lecture Notes</h2>
-        <span id="yln-note-count">0 notes</span>
+        <div class="yln-header-actions">
+          <span id="yln-note-count">0 notes</span>
+          <button id="yln-share-all" type="button" disabled>Share all</button>
+        </div>
       </div>
       <div class="yln-input-row">
         <textarea id="yln-note-text" rows="3" placeholder="Write a note..."></textarea>
@@ -168,6 +196,8 @@
     const textarea = panel.querySelector("#yln-note-text");
     const saveButton = panel.querySelector("#yln-save-note");
     const timeLabel = panel.querySelector("#yln-current-time");
+
+    panel.querySelector("#yln-share-all").addEventListener("click", shareAllNotes);
 
     const updateTime = () => {
       const video = getVideoElement();

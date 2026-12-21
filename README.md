@@ -8,12 +8,12 @@ A Chrome/Chromium extension for taking timestamped notes while watching YouTube 
 - Automatic video timestamp on save
 - Separate notes for each YouTube video
 - Click a timestamp to seek the video
-- Share a note with its timestamped YouTube link
+- Share one note or all notes for a video, with timestamped YouTube links
 - Delete notes
 - Local storage with `chrome.storage.local`
 - Ctrl/Cmd + Enter to save
 
-The extension does not download videos, scrape transcripts, bypass access controls, or upload note data automatically. Sharing a note is an explicit action and sends the note text and timestamped video link to the destination you choose.
+The extension does not download videos, scrape transcripts, bypass access controls, or upload note data automatically. Sharing is an explicit action and sends the selected note(s) and timestamped video link(s) to the destination you choose.
 
 ## Download the project as a ZIP
 

@@ -42,6 +42,28 @@ html[dark] #yln-note-count {
   color: #aaa;
 }
 
+.yln-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#yln-share-all {
+  padding: 5px 10px;
+  border: 0;
+  border-radius: 16px;
+  background: #065fd4;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+}
+
+#yln-share-all:disabled {
+  background: #aaa;
+  cursor: default;
+}
+
 .yln-input-row {
   display: grid;
   grid-template-columns: 1fr auto;
